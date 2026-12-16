@@ -1,0 +1,46 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "nexalpha-automl"
+version = "0.1.0"
+description = "Plug an autonomous AutoML engineer into Claude Desktop—profile CSVs, train & self-debug ML models, and export production .zip bundles."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+authors = [
+    { name = "Arpan Kumar Mallik", email = "arpanmallik173@gmail.com" }
+]
+keywords = ["automl", "langgraph", "mcp", "claude", "machine-learning", "ai-agents"]
+dependencies = [
+    "fastmcp>=2.0.0",
+    "fastapi>=0.115.0",
+    "uvicorn>=0.32.0",
+    "python-multipart>=0.0.12",
+    "pydantic>=2.9.0",
+    "python-dotenv>=1.0.1",
+    "langgraph>=0.2.50",
+    "langchain-core>=0.3.20",
+    "langchain-openai>=0.2.10",
+    "pandas>=2.2.2",
+    "numpy>=1.26.4",
+    "openpyxl>=3.1.2",
+    "scikit-learn>=1.5.2",
+    "matplotlib>=3.9.2",
+    "joblib>=1.4.2",
+    "xgboost>=2.1.2",
+    "lightgbm>=4.5.0",
+    "reportlab>=4.2.5",
+]
+
+[project.urls]
+Homepage = "https://github.com/LegitScarf/NexAlpha-AutoML"
+Repository = "https://github.com/LegitScarf/NexAlpha-AutoML"
+Issues = "https://github.com/LegitScarf/NexAlpha-AutoML/issues"
+
+[project.scripts]
+nexalpha-automl-mcp = "backend.mcp_server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["backend"]
